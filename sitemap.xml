@@ -1,11 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
-    <loc>https://certifyd.me/core/</loc>
-    <lastmod>2026-11-27</lastmod>
-    <priority>0.8</priority>
-  </url>
-  <url>
     <loc>https://certifyd.me/</loc>
     <priority>1.0</priority>
   </url>
@@ -43,7 +38,7 @@
   </url>
   <url>
     <loc>https://certifyd.me/blog/</loc>
-    <lastmod>2026-11-24</lastmod>
+    <lastmod>2026-11-30</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
@@ -55,6 +50,11 @@
     <loc>https://certifyd.me/guides/sell-music-directly-to-fans/</loc>
     <lastmod>2026-11-27</lastmod>
     <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://certifyd.me/blog/certifyd-community-independent-creators-digital-sovereignty/</loc>
+    <lastmod>2026-11-30</lastmod>
+    <priority>0.6</priority>
   </url>
   <url>
     <loc>https://certifyd.me/blog/certifyd-core-publishing-alongside-spotify-github-instagram/</loc>
@@ -622,13 +622,13 @@
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://certifyd.me/blog/socan-acquires-cmrra-from-soundexchange-a-strategic-move-for-creators/</loc>
-    <lastmod>2026-07-31</lastmod>
+    <loc>https://certifyd.me/blog/why-federated-data-discovery-is-better-than-legacy-blackbox-discovery-for-creators/</loc>
+    <lastmod>2026-11-27</lastmod>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://certifyd.me/blog/why-federated-data-discovery-is-better-than-legacy-blackbox-discovery-for-creators/</loc>
-    <lastmod>2026-11-27</lastmod>
+    <loc>https://certifyd.me/blog/socan-acquires-cmrra-from-soundexchange-a-strategic-move-for-creators/</loc>
+    <lastmod>2026-07-31</lastmod>
     <priority>0.6</priority>
   </url>
   <url>
