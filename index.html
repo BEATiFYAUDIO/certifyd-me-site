@@ -2767,6 +2767,22 @@ section[id]{
     /* HOMEPAGE_REFRESH_END */
 
     @media(max-width:720px){footer{padding-bottom:calc(100px + env(safe-area-inset-bottom, 0px))}}
+    .community-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
+    .community-actions .btn{min-height:52px;max-width:100%;gap:10px;line-height:1.3}
+    @media(max-width:760px){.community-actions .btn{width:100%}}
+    .network-paths{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;align-items:start;margin-top:28px}
+    .network-path{min-width:0;padding:24px;border:1px solid rgba(205,238,255,.24);border-radius:20px;background:rgba(5,24,38,.28)}
+    .network-path h3{margin:0;font-size:clamp(1.35rem,2.2vw,1.75rem);line-height:1.2}
+    .network-path>p{margin:12px 0 0;color:var(--text-secondary);line-height:1.6}
+    .network-path .network-note{font-size:.92rem;margin:16px 0}
+    .insider-application{margin-top:22px}
+    .insider-application>summary{cursor:pointer;list-style:none;gap:14px}
+    .insider-application>summary::-webkit-details-marker{display:none}
+    .insider-application>summary::after{content:'+';font-size:1.25rem}
+    .insider-application[open]>summary::after{content:'−'}
+    .insider-application-body{margin-top:24px}
+    .insider-application-body>p,.insider-application-body>.brief-list{margin:0 0 20px}
+    @media(max-width:760px){.network-paths{grid-template-columns:1fr;gap:18px}.network-path{padding:20px}.insider-application>summary{width:100%}}
   </style>
   <link rel="stylesheet" href="/styles/grouped-navigation.css?v=core-nav-20261126a" />
 
@@ -2929,15 +2945,29 @@ section[id]{
       </div>
     </section>
 
-    <!-- JOIN NETWORK -->
-    <section id="early-access" class="wrap home-section" aria-label="Certifyd Insiders Club application form">
+    <!-- COMMUNITY -->
+    <section id="early-access" class="wrap home-section" aria-labelledby="community-title">
       <div class="card">
-          <p class="home-eyebrow">CERTIFYD INSIDERS CLUB</p>
-          <h2 class="home-section-title">Join the Certifyd Insiders Club</h2>
-          <p class="home-copy">Be first in line for new features, special promotions, product updates, and behind-the-scenes insights from the Certifyd network.</p>
-          <ul class="brief-list" aria-label="Insiders Club benefits"><li>Early access to new features</li><li>Special offers and promotions</li><li>Product and network updates</li><li>Insider insights and behind-the-scenes news</li></ul>
-          <p class="home-copy">Join the mailing list to be considered for early access to new features, private betas, special promotions, and other Insiders-only opportunities.</p>
-          <form class="ea-form" id="early-access-form" action="#" method="post" data-endpoint="https://script.google.com/macros/s/AKfycbxO8lMdZTsPWvtEuTInZ1jRtuW854X_hde4gBSYXa1PktcT9bAuAhFR3Bwl_9lVqWENpw/exec">
+        <p class="home-eyebrow">CERTIFYD NETWORK</p>
+        <h2 class="home-section-title" id="community-title">Be Part of the Network.</h2>
+        <p class="home-copy">Help shape the future of independent publishing.</p>
+        <div class="network-paths">
+          <article class="network-path" aria-labelledby="community-path-title">
+            <h3 id="community-path-title">Join the Community</h3>
+            <p>Connect with creators, ask questions, share ideas and get support.</p>
+            <div class="community-actions"><a class="btn primary" href="https://t.me/CertifydChat"><svg width="24" height="24" style="flex-shrink:0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M21.94 4.66c.29-1.23-.47-1.71-1.29-1.4L2.97 10.08c-1.2.47-1.18 1.13-.21 1.43l4.52 1.41 10.46-6.6c.5-.33.96-.15.58.18l-8.47 7.64-.33 4.65c.48 0 .69-.22.96-.48l2.23-2.17 4.63 3.42c.85.47 1.46.23 1.67-.79l2.93-14.11Z"/></svg><span>Join Telegram</span></a></div>
+            <p class="network-note">Free and open to everyone.</p>
+          </article>
+          <article class="network-path" aria-labelledby="insider-path-title">
+            <h3 id="insider-path-title">Become an Insider</h3>
+            <p>Work more closely with our team, test new capabilities and help shape Certifyd.</p>
+            <p class="network-note">For people who want deeper involvement.</p>
+            <details class="insider-application" id="insider-application">
+              <summary class="btn secondary">Apply to become an Insider</summary>
+              <div class="insider-application-body">
+                <ul class="brief-list" aria-label="Insiders Club benefits"><li>Early access to new features</li><li>Special offers and promotions</li><li>Product and network updates</li><li>Insider insights and behind-the-scenes news</li></ul>
+                <p class="home-copy">Join the mailing list to be considered for early access to new features, private betas, special promotions, and other Insiders-only opportunities.</p>
+                <form class="ea-form" id="early-access-form" action="#" method="post" data-endpoint="https://script.google.com/macros/s/AKfycbxO8lMdZTsPWvtEuTInZ1jRtuW854X_hde4gBSYXa1PktcT9bAuAhFR3Bwl_9lVqWENpw/exec">
             <div class="ea-grid">
               <label class="ea-field">
                 <span class="ea-label">Name</span>
@@ -3006,6 +3036,10 @@ section[id]{
             <div id="early-access-status" class="ea-status" role="status" aria-live="polite"></div>
             <p>Questions or trouble applying? Contact <a href="mailto:hello@certifyd.me">hello@certifyd.me</a>.</p>
           </form>
+              </div>
+            </details>
+          </article>
+        </div>
       </div>
     </section>
 
@@ -3079,6 +3113,7 @@ section[id]{
 
       <p class="company-contact">Contact Certifyd: <a href="mailto:hello@certifyd.me">hello@certifyd.me</a></p>
       <p class="company-contact" style="font-size:.8rem;opacity:.75"><a href="/policies/">Privacy Policies &amp; Terms of Service</a> · <a href="/content-distribution/privacy/">Content Distribution Privacy</a></p>
+      <p class="company-contact"><a href="https://t.me/CertifydChat">Join the Certifyd community</a></p>
     </div>
   </footer>
 

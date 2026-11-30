@@ -60,3 +60,15 @@ document.querySelectorAll('.public-header .nav-mobile').forEach((menu) => {
     menu.querySelector('summary')?.focus();
   });
 });
+
+// Keep the community destination available in every public page's existing footer.
+document.querySelectorAll('footer').forEach((footer) => {
+  if (footer.querySelector('a[href="https://t.me/CertifydChat"]')) return;
+  const paragraph = document.createElement('p');
+  paragraph.className = 'company-contact';
+  const link = document.createElement('a');
+  link.href = 'https://t.me/CertifydChat';
+  link.textContent = 'Join the Certifyd community';
+  paragraph.append(link);
+  (footer.querySelector('.wrap') || footer).append(paragraph);
+});
