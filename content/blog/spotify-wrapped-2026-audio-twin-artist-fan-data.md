@@ -24,8 +24,6 @@ It knows what you listen to, when you listen, which songs you repeat and how you
 
 It can even find a stranger on the other side of the planet whose listening habits resemble yours.
 
-The question is not whether artists should have access to that personal information. They should not be entitled to it.
-
 The question is why so much of the relationship between creators and audiences depends on a corporation collecting and processing that information in the first place.
 
 Welcome to Spotify Wrapped 2026.
