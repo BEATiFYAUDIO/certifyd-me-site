@@ -70,7 +70,13 @@ class CoreReleaseDocsTest(unittest.TestCase):
                      'data-path-choice="basic"', 'data-path-choice="creator"',
                      'data-path-choice="node"', 'certifyd_logo_transparent.svg']:
             self.assertIn(hook, updated)
-        self.assertEqual(30, len(re.findall(r'class="topic"', updated)))
+        topic_ids = lambda text: re.findall(r'<section class="topic" id="([^"]+)"', text)
+        authored_topics = topic_ids(authored)
+        self.assertGreaterEqual(len(authored_topics), 30)
+        self.assertEqual(len(authored_topics), len(set(authored_topics)))
+        self.assertIn("ar-authorization", authored_topics)
+        self.assertEqual(authored_topics, topic_ids(updated))
+        self.assertEqual(len(authored_topics), len(re.findall(r'class="topic"', updated)))
         strip = lambda text: re.sub(
             r'(?:<!--|/\*) CORE_RELEASE:(\S+):BEGIN (?:-->|\*/)[\s\S]*?'
             r'(?:<!--|/\*) CORE_RELEASE:\1:END (?:-->|\*/)', '', text)
