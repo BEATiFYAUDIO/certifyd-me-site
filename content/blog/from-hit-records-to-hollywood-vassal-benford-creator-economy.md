@@ -87,3 +87,5 @@ It belongs to creators who own it.
 ## Vassal Benford and Certifyd
 
 Read our [Vassal Benford profile: music, ownership and technology](/blog/vassal-benford-career-ownership-technology-hip-hop/) for the broader career perspective and related articles.
+
+Visit [Vassal Benford at Certifyd](https://vassal.certifyd.me/) for his music, entertainment and creator-independence profile.

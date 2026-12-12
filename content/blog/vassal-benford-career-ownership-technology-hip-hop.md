@@ -106,3 +106,5 @@ But the underlying principle hasn't:
 - [Vassal Benford, Clive Davis and the VAZ/Arista years](/blog/vassal-benford-clive-davis-vaz-arista-records/)
 - [From hit records to Hollywood](/blog/from-hit-records-to-hollywood-vassal-benford-creator-economy/)
 - [Reinvention in the modern entertainment economy](/blog/vassal-benford-feature-profile-july-2026-feature-profile-reinvention-in-the-modern-enterta/)
+
+Visit [Vassal Benford at Certifyd](https://vassal.certifyd.me/) for his music, entertainment and creator-independence profile.
