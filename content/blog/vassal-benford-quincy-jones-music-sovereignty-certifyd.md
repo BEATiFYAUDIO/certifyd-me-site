@@ -3,7 +3,7 @@ title: "Vassal Benford Wanted to Be the Next Quincy Jones. Then He Started Build
 slug: "vassal-benford-quincy-jones-music-sovereignty-certifyd"
 author: "Certifyd"
 date: "2026-08-21"
-updated: "2026-08-21"
+updated: "2026-12-11"
 excerpt: "In 1993, Vassal Benford told Billboard he wanted to be the next young Quincy Jones. More than three decades later, his journey through records, film, business and technology has led to an even bigger idea: helping musicians control their own future."
 coverImage: "/images/blog/vassal-benford-quincy-jones-music-sovereignty-certifyd-1787320420610.png"
 coverImageAlt: ""
@@ -12,8 +12,8 @@ coverImageCreditUrl: ""
 coverImageProvider: "upload"
 tags: ["Certifyd", "creator ownership"]
 status: "published"
-seoTitle: "Awards: Recognizing Creators' Achievements | Certifyd"
-seoDescription: "Awards: Recognizing Creators' Achievements In today's digital landscape, recognition is crucial for creators to showcase their achievements and build a strong portfo"
+seoTitle: "Vassal Benford: From Quincy Jones to Certifyd | Certifyd"
+seoDescription: "Vassal Benford's ambition to follow Quincy Jones connects his music career with Certifyd and a vision of independence for creators."
 ---
 
 # Vassal Benford Wanted to Be the Next Quincy Jones. Then He Started Building His Own Future.
@@ -148,3 +148,6 @@ Now he's trying to make sure musicians aren't confined by the platforms they use
 
 *Certifyd covers the people, technology and ideas shaping the future of music, creator ownership and sovereign digital infrastructure.*
 
+## Vassal Benford and Certifyd
+
+Read our [Vassal Benford profile: music, ownership and technology](/blog/vassal-benford-career-ownership-technology-hip-hop/) for the broader career perspective and related articles.

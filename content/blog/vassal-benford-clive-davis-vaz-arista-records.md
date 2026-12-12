@@ -3,7 +3,7 @@ title: "From Producer to Institution Builder: Vassal Benford Reflects on the Cli
 slug: "vassal-benford-clive-davis-vaz-arista-records"
 author: "Certifyd"
 date: "2026-08-14"
-updated: "2026-08-14"
+updated: "2026-12-11"
 excerpt: "A new retrospective on Vassal Benford's mentorship under Clive Davis and the VAZ/Arista Records era offers a lesson that remains relevant to today's creator economy: making the work is only the beginning. The next step is building the infrastructure around it."
 coverImage: "/images/blog/vassal-benford-clive-davis-vaz-arista-records-1786675377413.png"
 coverImageAlt: ""
@@ -12,7 +12,7 @@ coverImageCreditUrl: ""
 coverImageProvider: "upload"
 tags: ["Certifyd"]
 status: "published"
-seoTitle: "Vassal Benford, Clive Davis and VAZ/Arista"
+seoTitle: "Vassal Benford, Clive Davis and VAZ/Arista | Certifyd"
 seoDescription: "Vassal Benford's Clive Davis and VAZ/Arista years show how producers can become institution builders in music."
 ---
 
@@ -183,3 +183,7 @@ And increasingly, that institution may belong to the creator.
 ---
 
 *Certifyd covers developments in music, intellectual property and creator commerce and examines what they mean for the infrastructure creators use to publish, own and build around their work.*
+
+## Vassal Benford and Certifyd
+
+Read our [Vassal Benford profile: music, ownership and technology](/blog/vassal-benford-career-ownership-technology-hip-hop/) for the broader career perspective and related articles.

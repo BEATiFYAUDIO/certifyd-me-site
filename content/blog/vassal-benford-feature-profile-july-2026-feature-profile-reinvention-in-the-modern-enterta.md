@@ -3,7 +3,7 @@ title: "VASSAL BENFORD | REINVENTION IN THE MODERN ENTERTAINMENT ECONOMY"
 slug: "vassal-benford-feature-profile-july-2026-feature-profile-reinvention-in-the-modern-enterta"
 author: "Certifyd"
 date: "2026-08-03"
-updated: "2026-08-03"
+updated: "2026-12-11"
 excerpt: "From R&B’s golden era to contemporary dance music, Latin pop, hip-hop, creator technology, film production and cultural stewardship, Vassal Benford has built his career around one governing idea: stay in motion"
 coverImage: "/images/blog/vassal-benford-feature-profile-july-2026-feature-profile-reinvention-in-the-modern-enterta-1785688370809.png"
 coverImageAlt: ""
@@ -12,8 +12,8 @@ coverImageCreditUrl: ""
 coverImageProvider: "upload"
 tags: ["Certifyd", "AI"]
 status: "published"
-seoTitle: "VASSAL BENFORD | FEATURE PROFILE JULY 2026 FEATURE PROFILE | REINVENTI"
-seoDescription: "Definition Catalog management is the capability for organizing work, release, profile, and metadata records. It is separate from media hosting, rights administration"
+seoTitle: "Vassal Benford: Reinvention in Entertainment | Certifyd"
+seoDescription: "Explore Vassal Benford's career across music production, film, creative technology and cultural stewardship in this Certifyd feature profile."
 ---
 
 # VASSAL BENFORD - REINVENTION IN THE MODERN ENTERTAINMENT ECONOMY
@@ -69,3 +69,6 @@ happened; the other continues to generate value now.
 
 Stay tuned for more on Certifyd founder Vassal in the coming weeks!
 
+## Vassal Benford and Certifyd
+
+Read our [Vassal Benford profile: music, ownership and technology](/blog/vassal-benford-career-ownership-technology-hip-hop/) for the broader career perspective and related articles.

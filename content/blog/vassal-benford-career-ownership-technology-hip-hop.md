@@ -3,7 +3,7 @@ title: "Vassal Benford: A Career Built for More Than One Generation"
 slug: "vassal-benford-career-ownership-technology-hip-hop"
 author: "Certifyd"
 date: "2026-08-11"
-updated: "2026-08-11"
+updated: "2026-12-11"
 excerpt: "Vassal Benford’s career spans generations of music, film and entertainment. From cross-genre production and the B.B. King Estate to Certifyd and collaborations with Mally Mall, Benford is connecting creative legacy with a new model for creator ownership."
 coverImage: "/images/blog/vassal-benford-career-ownership-technology-hip-hop-1786461816654.png"
 coverImageAlt: ""
@@ -12,8 +12,8 @@ coverImageCreditUrl: ""
 coverImageProvider: "upload"
 tags: ["Certifyd", "creator ownership"]
 status: "published"
-seoTitle: "Vassal Benford: Music, Ownership and Technology"
-seoDescription: "Vassal Benford's career spans music, film, legacy work and Certifyd, connecting creative ownership with technology."
+seoTitle: "Vassal Benford: Music, Ownership and Technology | Certifyd"
+seoDescription: "Explore Vassal Benford's career in music, film and creative technology, including his work with Certifyd and his vision for creator independence."
 ---
 
 # Vassal Benford: A Career Built for More Than One Generation
@@ -99,3 +99,10 @@ The tools have changed. Distribution has changed. The speed of the industry has 
 But the underlying principle hasn't:
 
 **Creators make the value. The infrastructure surrounding them should help them own it.**
+
+## More on Vassal Benford
+
+- [Vassal Benford, Quincy Jones and creative sovereignty](/blog/vassal-benford-quincy-jones-music-sovereignty-certifyd/)
+- [Vassal Benford, Clive Davis and the VAZ/Arista years](/blog/vassal-benford-clive-davis-vaz-arista-records/)
+- [From hit records to Hollywood](/blog/from-hit-records-to-hollywood-vassal-benford-creator-economy/)
+- [Reinvention in the modern entertainment economy](/blog/vassal-benford-feature-profile-july-2026-feature-profile-reinvention-in-the-modern-enterta/)
