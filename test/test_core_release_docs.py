@@ -36,6 +36,34 @@ class CoreReleaseDocsTest(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "platform/architecture/filename"):
             module.validate(changed)
 
+    def test_signed_windows_preserves_legacy_download_and_checksums(self):
+        changed = copy.deepcopy(self.data)
+        windows = changed["assets"][0]
+        windows["filename"] = windows["filename"].replace("-signed.exe", ".exe")
+        windows["url"] = windows["url"].replace("-signed.exe", ".exe")
+        original = copy.deepcopy(windows)
+        windows["filename"] = windows["filename"].replace(".exe", "-signed.exe")
+        windows["url"] = windows["url"].replace(".exe", "-signed.exe")
+        windows["sha256"] = "a" * 64
+        module.validate(changed)
+        guide = module.generated_guide(changed)
+        self.assertIn("digitally signed by Darryl A Hillock", guide)
+        self.assertNotIn("Windows installers are unsigned", guide)
+        self.assertIn("SHA256SUMS-windows-signed.txt", guide)
+        assets = [{"name": x["filename"], "digest": "sha256:" + x["sha256"],
+                   "size": int(x["size"].replace(",", "").split()[0])}
+                  for x in changed["assets"] + [original]]
+        assets += [{"name": name, "browser_download_url": name}
+                   for name in ["SHA256SUMS.txt", "SHA256SUMS-windows-signed.txt"]]
+        release = {"tag_name": changed["releaseTag"], "body": "`" + changed["sourceCommit"] + "`", "assets": assets}
+        old_sums = "\n".join(x["sha256"] + "  " + x["filename"] for x in [original] + self.data["assets"][1:])
+        signed_sum = windows["sha256"] + "  " + windows["filename"]
+        with patch.object(module, "latest_core_release", return_value=release), patch.object(module, "fetch_text", side_effect=[old_sums, signed_sum]):
+            module.verify_remote(changed)
+        with patch.object(module, "latest_core_release", return_value=release), patch.object(module, "fetch_text", side_effect=[old_sums, "b" * 64 + "  " + windows["filename"]]):
+            with self.assertRaisesRegex(ValueError, "SHA256SUMS.txt differs"):
+                module.verify_remote(changed)
+
     def test_portable_command_cannot_replace_deb_instruction(self):
         changed = copy.deepcopy(self.data)
         changed["guide"]["instructions"]["linuxDeb"] = "Extract the archive and run ./start.sh"

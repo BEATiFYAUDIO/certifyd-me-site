@@ -86,7 +86,10 @@ def validate(data):
     }
     for item in assets:
         family, suffix = expected[item["id"]]
-        if item["family"] != family or not item["filename"].endswith(f"{version}-{suffix}"):
+        suffixes = [f"{version}-{suffix}"]
+        if item["id"] == "windows-x64":
+            suffixes.append(f"{version}-win-x64-signed.exe")
+        if item["family"] != family or not any(item["filename"].endswith(x) for x in suffixes):
             raise ValueError(f"Wrong platform/architecture/filename: {item['id']}")
         if item["version"] != version or not re.fullmatch(r"[0-9a-f]{64}", item["sha256"]):
             raise ValueError(f"Wrong version or SHA-256: {item['id']}")
@@ -122,6 +125,11 @@ def generated_guide(data, current=None):
     version = data["releaseTag"][1:]
     e = html.escape
     instruction = data["guide"]["instructions"]
+    signed_windows = next(item for item in data["assets"] if item["id"] == "windows-x64")["filename"].endswith("-signed.exe")
+    windows_status = 'Windows installer is digitally signed by Darryl A Hillock.' if signed_windows else 'Windows installers are unsigned.'
+    windows_help = ('<p>The verified publisher is Darryl A Hillock. Keep Windows security protections enabled.</p>' if signed_windows else
+                    '<p>Windows may show a warning for this unsigned installer. Check the package filename and SHA-256 before proceeding.</p>')
+    signed_sums = (f' · <a href="https://github.com/BEATiFYAUDIO/contentbox/releases/download/{e(data["releaseTag"])}/SHA256SUMS-windows-signed.txt">Signed Windows checksum</a>' if signed_windows else '')
     packages = []
     for title, ids in [
         ("Windows x64", ["windows-x64"]),
@@ -143,14 +151,14 @@ def generated_guide(data, current=None):
         '<div id="install-detail" class="choice-detail">Choose your computer to see its launch steps.</div>\n'
         f'<div class="actions"><a class="action" href="/downloads/">Get Certifyd Core {e(version)}</a></div>\n'
         '<details class="release-packages"><summary>Package links, checksums and release notes</summary>'
-        '<p>Windows installers are unsigned. macOS DMGs are signed and notarized. '
+        f'<p>{windows_status} macOS DMGs are signed and notarized. '
         'Linux Debian packages and portable archives use different installation steps. '
         'Physical Raspberry Pi installation has not been validated here.</p>'
         + ''.join(packages) + f'<p><a href="{e(data["releaseUrl"])}">Release notes</a> · '
-        f'<a href="https://github.com/BEATiFYAUDIO/contentbox/releases/download/{e(data["releaseTag"])}/SHA256SUMS.txt">SHA256SUMS.txt</a></p></details>'
+        f'<a href="https://github.com/BEATiFYAUDIO/contentbox/releases/download/{e(data["releaseTag"])}/SHA256SUMS.txt">SHA256SUMS.txt</a>{signed_sums}</p></details>'
     )
     os_copy = {
-        "windows": e(instruction["windows"]) + '<p>Windows may show a warning for this unsigned installer. Check the package filename and SHA-256 before proceeding.</p>',
+        "windows": e(instruction["windows"]) + windows_help,
         "mac": e(instruction["macos"]) + '<p>The DMGs are signed and notarized. Stop if Gatekeeper reports a different result.</p>',
         "linux": '<p>' + e(instruction["linuxDeb"]) + '</p><p>' + e(instruction["linuxPortable"]) + '</p>',
     }
@@ -192,7 +200,10 @@ def verify_remote(data):
     remote = {asset["name"]: asset for asset in release["assets"]}
     actual_core_names = {name for name in remote if name.startswith("Certifyd-Core-")}
     expected_core_names = {item["filename"] for item in data["assets"]}
-    if actual_core_names != expected_core_names:
+    # Preserve the original unsigned artifact as an explicit rollback download.
+    windows = next(item for item in data["assets"] if item["id"] == "windows-x64")
+    retained = {windows["filename"].replace("-signed.exe", ".exe")} if windows["filename"].endswith("-signed.exe") else set()
+    if not expected_core_names.issubset(actual_core_names) or actual_core_names - expected_core_names - retained:
         raise ValueError("Published Core asset set differs from the seven documented packages")
     sums_asset = remote.get("SHA256SUMS.txt")
     if not sums_asset:
@@ -200,6 +211,14 @@ def verify_remote(data):
     sums_text = fetch_text(sums_asset["browser_download_url"])
     sums = dict(re.findall(r"(?m)^([0-9a-f]{64})\s+\*?(\S+)$", sums_text))
     sums_by_filename = {filename: digest for digest, filename in sums.items()}
+    if windows["filename"].endswith("-signed.exe"):
+        signed_asset = remote.get("SHA256SUMS-windows-signed.txt")
+        if not signed_asset:
+            raise ValueError("Published release is missing signed Windows checksum")
+        for digest, filename in re.findall(r"(?m)^([0-9a-f]{64})\s+\*?(\S+)$", fetch_text(signed_asset["browser_download_url"])):
+            if filename in sums_by_filename:
+                raise ValueError("Signed checksum must not replace historical checksums")
+            sums_by_filename[filename] = digest
     for item in data["assets"]:
         asset = remote.get(item["filename"])
         if not asset or asset.get("digest") != f"sha256:{item['sha256']}" or asset["size"] != int(item["size"].replace(",", "").split()[0]):

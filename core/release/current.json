@@ -10,13 +10,13 @@
       "family": "windows",
       "label": "Windows",
       "architecture": "Windows x64",
-      "status": "Unsigned beta",
+      "status": "Digitally signed beta",
       "version": "0.1.0-beta.27",
-      "filename": "Certifyd-Core-Setup-0.1.0-beta.27-win-x64.exe",
-      "size": "93,671,135 bytes",
-      "sha256": "d99679c5f433673a2e5c8064595aa56f8e1556e3a68948086a5d4d0da6feadc0",
-      "url": "https://github.com/BEATiFYAUDIO/contentbox/releases/download/v0.1.0-beta.27/Certifyd-Core-Setup-0.1.0-beta.27-win-x64.exe",
-      "note": "This Windows installer is unsigned. Download it, run it, then launch Certifyd Core from your desktop or Start Menu.",
+      "filename": "Certifyd-Core-Setup-0.1.0-beta.27-win-x64-signed.exe",
+      "size": "93,883,824 bytes",
+      "sha256": "443e629620c8639f620cffc42562cb537dcb8d4fb88f91fb8cf5092d95c8a0e9",
+      "url": "https://github.com/BEATiFYAUDIO/contentbox/releases/download/v0.1.0-beta.27/Certifyd-Core-Setup-0.1.0-beta.27-win-x64-signed.exe",
+      "note": "Digitally signed by Darryl A Hillock. Download, install, then launch Certifyd Core from your desktop or Start Menu.",
       "tags": [
         "windows"
       ]
@@ -143,7 +143,8 @@
     "validationEvidence": [
       "GitHub release v0.1.0-beta.27 and SHA256SUMS.txt",
       "Core source commit e657c4f062e64551fd65a203d04bed8dc0ddb9ef: packaging/linux/README.md, packaging/linux/start.sh, scripts/build-linux-deb.sh, apps/dashboard/src/pages/AuthPage.tsx, README.md",
-      "Seven package bytes independently SHA-256 checked in certifyd-core-lab/audit/release.json; no installation or graphical UI test claimed"
+      "Seven package bytes independently SHA-256 checked in certifyd-core-lab/audit/release.json; no installation or graphical UI test claimed",
+      "Signed Windows Beta 27: exact source e657c4f062e64551fd65a203d04bed8dc0ddb9ef; Azure Public Trust publisher Darryl A Hillock; GitHub signing and validation run 49365482126. Original unsigned file retained."
     ],
     "screenshots": []
   }
