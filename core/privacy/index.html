@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>Certifyd Core Privacy Notice</title>
+  <link rel="canonical" href="https://certifyd.me/core/privacy/">
+  <meta name="description" content="How self-hosted Certifyd Core handles local data, public sharing, audience measurement and optional external connections.">
+  <style>
+    :root{font:16px/1.65 system-ui,sans-serif;color:#edf4ff;background:#080c17}*{box-sizing:border-box}body{margin:0}header,main,footer{max-width:800px;margin:auto;padding:24px}header,footer{border-color:#35415a;border-style:solid;border-width:0}header{border-bottom-width:1px}footer{border-top-width:1px;font-size:.9rem}main{padding-block:32px 56px}h1{line-height:1.15}h2{margin-top:2rem;font-size:1.25rem}p,li{color:#cbd5e7}a{color:#82c9ff}.eyebrow{color:#a89cff;font-weight:750;letter-spacing:.12em;text-transform:uppercase;font-size:.75rem}
+  </style>
+<link rel="stylesheet" href="/styles/public-layout.css?v=public-header-unified-20261127d">
+<script src="/scripts/grouped-navigation.js?v=public-header-20261126a" defer></script>
+</head>
+<body class="public-document">
+  <header class="site-header public-header" role="banner">
+  <div class="header-rail">
+    <div class="wrap header-inner">
+      <a class="brand" href="/" aria-label="Certifyd home"><img src="/images/certifyd_logo_transparent.svg" width="428" height="138" alt="Certifyd"></a>
+      <nav class="nav-desktop" aria-label="Primary navigation">
+        <details class="nav-group"><summary>About</summary><div class="nav-group-menu"><a href="/core/">Certifyd Core</a><a href="/core/guide/">Core walkthrough</a><a href="/ar/guide/">Certifyd AR guide</a></div></details>
+        <details class="nav-group"><summary>Explore</summary><div class="nav-group-menu"><a href="https://fan.certifyd.me" target="_blank" rel="noreferrer">Discover</a><a href="/blog/">Blog</a><a href="https://awards.certifyd.me" target="_blank" rel="noreferrer">Awards</a></div></details>
+        <details class="nav-group"><summary>Work With Us</summary><div class="nav-group-menu"><a href="/retail-partners/">Partners</a><a href="/join/">Join Network</a></div></details>
+        <a href="/downloads/">Downloads</a><a href="/services/">Checkout</a><a href="https://investor.certifyd.me/">Invest</a>
+      </nav>
+      <details class="nav-mobile"><summary aria-label="Open menu"><span class="burger" aria-hidden="true"><span></span></span></summary><nav class="nav-drawer" aria-label="Mobile navigation">
+        <a href="/core/">Certifyd Core</a><a href="/core/guide/">Core walkthrough</a><a href="/ar/guide/">Certifyd AR guide</a><a href="https://fan.certifyd.me" target="_blank" rel="noreferrer">Discover</a><a href="/blog/">Blog</a><a href="https://awards.certifyd.me" target="_blank" rel="noreferrer">Awards</a><a href="/downloads/">Downloads</a><a href="/retail-partners/">Partners</a><a href="/join/">Join Network</a><a href="/services/">Checkout</a><a href="https://investor.certifyd.me/">Invest</a>
+      </nav></details>
+    </div>
+  </div>
+</header>
+  <main>
+<div class="eyebrow">Certifyd Core</div>
+<h1>Certifyd Core Privacy Notice</h1>
+<p>Effective December 14, 2026. This notice describes Certifyd Core Beta 27. Independently operated installations and separately operated online services have different responsibilities.</p>
+<h2>Your installation, your publishing infrastructure</h2>
+<p>Certifyd Core is general-purpose, self-hosted publishing software. On an independently operated installation, the operator is the publisher and controls the installation and its data. Certifyd does not centrally host, approve, curate or moderate that installation’s publications. This notice describes the software’s data handling; it is not a platform content policy.</p>
+<h2>Data on your computer or server</h2>
+<p>Core stores account details, including email, profile information and password/recovery hashes; creative files and metadata; contributor, invitation, attribution and publication records; identity proofs; and configured commerce and access records on the installation. Windows uses %LOCALAPPDATA%\ContentBox for persistent data, including the SQLite database, configuration and logs. The browser also stores authentication state, preferences, cached identity information and some revenue information. Identity signing keys are kept in browser IndexedDB; public keys and proof records are recorded by Core. Protect the computer, browser profile and backups. Clearing browser storage can remove locally held identity keys.</p>
+<h2>Public sharing</h2>
+<p>Publishing makes the chosen work and associated public information available through the operator’s configured public endpoints. This can include creator profiles, artwork, playback/download links, attribution, contributor information, public identity keys and verification proofs. Other people and services may retrieve, index or retain public information. Unpublishing or removing a local record cannot guarantee removal of copies held elsewhere. Operators should review what they publish and obtain any necessary permission from contributors.</p>
+<h2>Audience measurement, cookies and logs</h2>
+<p>Core includes local audience measurement for public buy pages. In Beta 27, collection is enabled unless the operator sets CONTENTBOX_AUDIENCE_ENABLED=0. It uses a signed, first-party audience cookie with a 30-day lifetime, records content-view events and deduplicates views over a 30-minute window. The view-event retention routine targets records older than 395 days; cleanup is bounded, so deletion need not be immediate. Authentication and purchase-access cookies serve separate functions. Browser local storage and IndexedDB support local application state.</p>
+<p>Server request logs can include IP addresses, requested URLs, host and connection information. Purchase records also support a buyer-scope hash. These are distinct from public-page view events. Operators are responsible for their deployment’s notices, lawful handling, log retention and any applicable cookie requirements. This notice does not claim that Core records no activity.</p>
+<h2>External connections</h2>
+<p>Local storage does not mean that every feature operates without network connections. Depending on the feature used and configuration, Core contacts other Core installations, public creator/verification sources, metadata services, payment nodes or providers, and hosting or tunnel services. Metadata and proof features include services such as Spotify, YouTube, Apple, MusicBrainz, Cover Art Archive, Discogs and public social/identity sources. Requests disclose the queried information and ordinary network information to their recipients.</p>
+<p>Optional Cloudflare analytics connections query the operator’s Cloudflare account. Tunnel setup can download cloudflared from GitHub. Public pages may load externally hosted media and links. Fan is a separate discovery service; use of a discovery link or service is separate from local storage and is subject to that service’s data handling.</p>
+<p>Some Beta 27 payment-page QR images are generated by api.qrserver.com. Loading these images sends the encoded Lightning address, invoice, Bitcoin address or payment URI to that service, as applicable, together with ordinary browser/network request information. Do not assume these QR images are generated wholly locally.</p>
+<h2>Payments and credentials</h2>
+<p>When commerce is configured, Core stores payment intents, amounts, invoices, addresses, transaction references, receipts, access entitlements, settlement and payout records as needed. It communicates with the configured Bitcoin/Lightning infrastructure or payment provider. Bitcoin transactions are public on the blockchain; Lightning providers and counterparties receive information necessary for their role. Core’s local database contains encrypted fields for configured Lightning credentials and certain integration tokens. This is not a claim that the entire database, media library or every configuration file is encrypted. Payment providers, hosting services and network operators have their own practices.</p>
+<h2>Control and retention</h2>
+<p>The operator controls the installation, publishing choices, configured integrations, local files and backups. Uninstalling the Windows application intentionally preserves the Core data directory. Removing browser state, databases or keys can affect identity access, purchase entitlements and other records; preserve needed recovery material before deletion. There is no single automatic retention period for every Core record. Public copies and blockchain records may persist independently.</p>
+<p>For information held by an independently operated Core, contact that operator. Certifyd cannot promise to erase records from computers it does not operate. Information voluntarily sent to Certifyd for support, and use of Certifyd-operated services, are separate from the operator’s local database.</p>
+<h2>Questions</h2>
+<p>For questions about Core software privacy or information you have sent to Certifyd for support, contact hello@certifyd.me. Support correspondence is separate from your local installation and may be retained to respond to the request and maintain a record of its resolution. For access, correction or deletion requests concerning an independently operated Core, contact that operator. This notice does not grant Certifyd monitoring, moderation or remote-control powers over independent installations.</p>
+</main>
+  <footer>© Hwy 11 Entertainment Inc. · <a href="/">Certifyd</a> · <a href="/policies/">Policies &amp; Terms</a></footer>
+</body>
+</html>
