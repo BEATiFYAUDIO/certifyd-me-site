@@ -209,13 +209,13 @@ def verify_remote(data):
     if not sums_asset:
         raise ValueError("Published release is missing SHA256SUMS.txt")
     sums_text = fetch_text(sums_asset["browser_download_url"])
-    sums = dict(re.findall(r"(?m)^([0-9a-f]{64})\s+\*?(\S+)$", sums_text))
+    sums = dict(re.findall(r"(?m)^([0-9a-f]{64})\s+\*?(\S+)\r?$", sums_text))
     sums_by_filename = {filename: digest for digest, filename in sums.items()}
     if windows["filename"].endswith("-signed.exe"):
         signed_asset = remote.get("SHA256SUMS-windows-signed.txt")
         if not signed_asset:
             raise ValueError("Published release is missing signed Windows checksum")
-        for digest, filename in re.findall(r"(?m)^([0-9a-f]{64})\s+\*?(\S+)$", fetch_text(signed_asset["browser_download_url"])):
+        for digest, filename in re.findall(r"(?m)^([0-9a-f]{64})\s+\*?(\S+)\r?$", fetch_text(signed_asset["browser_download_url"])):
             if filename in sums_by_filename:
                 raise ValueError("Signed checksum must not replace historical checksums")
             sums_by_filename[filename] = digest

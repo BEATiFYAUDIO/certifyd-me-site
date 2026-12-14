@@ -58,8 +58,9 @@ class CoreReleaseDocsTest(unittest.TestCase):
         release = {"tag_name": changed["releaseTag"], "body": "`" + changed["sourceCommit"] + "`", "assets": assets}
         old_sums = "\n".join(x["sha256"] + "  " + x["filename"] for x in [original] + self.data["assets"][1:])
         signed_sum = windows["sha256"] + "  " + windows["filename"]
-        with patch.object(module, "latest_core_release", return_value=release), patch.object(module, "fetch_text", side_effect=[old_sums, signed_sum]):
-            module.verify_remote(changed)
+        for newline in ["\n", "\r\n"]:
+            with self.subTest(newline=repr(newline)), patch.object(module, "latest_core_release", return_value=release), patch.object(module, "fetch_text", side_effect=[old_sums.replace("\n", newline) + newline, signed_sum + newline]):
+                module.verify_remote(changed)
         with patch.object(module, "latest_core_release", return_value=release), patch.object(module, "fetch_text", side_effect=[old_sums, "b" * 64 + "  " + windows["filename"]]):
             with self.assertRaisesRegex(ValueError, "SHA256SUMS.txt differs"):
                 module.verify_remote(changed)
